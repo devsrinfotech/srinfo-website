@@ -5,6 +5,7 @@ import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import Steps from '../components/Steps.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import BrandRibbon from '../components/BrandRibbon.astro';
 import { categories, solutions, faqs } from '../data/business';
 import { getCollection } from 'astro:content';
 import { isPublished, newestFirst } from '../lib/content.mjs';
@@ -29,6 +30,7 @@ const solutionDescriptions = ['Clear space for your next move. We buy excess, sl
       </div>
     </div>
   </section>
+  <BrandRibbon />
   <div class="audience-band"><div class="container audience-inner"><span class="audience-label">For the teams behind<br />your brand’s inventory.</span><div class="audience-items"><span><Icon name="box" /> Inventory & warehouse</span><span><Icon name="layers" /> Retail & ecommerce</span><span><Icon name="globe" /> Returns & supply chain</span></div></div></div>
   <section class="section"><div class="container intro-layout"><div><span class="eyebrow">A DIRECT BUYER FOR YOUR BUSINESS</span><h2>Your team knows the stock.<br />Let’s discuss its next move.</h2></div><div><p>A season ends. A product range changes. Returns build up. We work directly with the brand or retail business that owns the inventory and the team responsible for releasing it.</p><p>Bring your company’s available stock, known condition and warehouse locations. A conversation with the people who can confirm the lot and authorise its sale gives the buying process a clear starting point.</p><a href="/for-brands/" class="text-link">Inventory buying for brand teams <Icon name="diagonal" size={17} /></a></div></div></section>
   <section class="section category-section" id="what-we-buy"><div class="container">

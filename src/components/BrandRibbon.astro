@@ -1,0 +1,68 @@
+---
+import { consideredBrands } from '../data/brands';
+---
+<section class="brand-ribbon" aria-labelledby="brand-ribbon-title" data-brand-ribbon>
+  <div class="container">
+    <div class="brand-ribbon-heading">
+      <div>
+        <span class="eyebrow">APPAREL & FOOTWEAR</span>
+        <h2 id="brand-ribbon-title">Brands we consider for bulk buying.</h2>
+      </div>
+    </div>
+    <div class="brand-ribbon-window">
+      <div class="brand-ribbon-track" id="brand-ribbon-track">
+        <ul class="brand-ribbon-list" role="list" aria-label="Example apparel and footwear brands">
+          {consideredBrands.map(brand => <li>{brand}</li>)}
+        </ul>
+        <ul class="brand-ribbon-list brand-ribbon-repeat" aria-hidden="true">
+          {consideredBrands.map(brand => <li>{brand}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="brand-ribbon-note">Examples of stock we consider. Acceptance depends on the condition and the lot.</p>
+  </div>
+</section>
+
+<script>
+  const ribbon = document.querySelector<HTMLElement>('[data-brand-ribbon]');
+  if (ribbon) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => {
+      ribbon.dataset.animated = String(!motion.matches);
+    };
+    motion.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+</script>
+
+<style>
+  .brand-ribbon { padding-block: 28px 24px; border-top: 1px solid var(--line); background: var(--white); }
+  .brand-ribbon-heading { margin-bottom: 22px; }
+  .brand-ribbon-heading .eyebrow { font-size: 9px; margin-bottom: 7px; }
+  .brand-ribbon-heading h2 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -.025em; }
+  .brand-ribbon-window { overflow: hidden; padding-block: 8px; }
+  .brand-ribbon-track { display: flex; }
+  .brand-ribbon-list { display: flex; flex-wrap: wrap; gap: 16px 32px; list-style: none; margin: 0; padding: 0; }
+  .brand-ribbon-list li { display: flex; align-items: center; gap: 32px; flex-shrink: 0; font-size: clamp(1.2rem, 2vw, 1.65rem); font-weight: 650; line-height: 1.4; letter-spacing: -.035em; white-space: nowrap; }
+  .brand-ribbon-list li::after { content: ''; width: 4px; height: 4px; background: var(--bright); transform: rotate(45deg); flex-shrink: 0; }
+  .brand-ribbon-repeat { display: none; }
+  .brand-ribbon-note { font-size: 11px; margin-top: 17px; }
+  [data-animated='true'] .brand-ribbon-window { mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent); }
+  [data-animated='true'] .brand-ribbon-track { width: max-content; animation: brand-ribbon-scroll 64s linear infinite; }
+  [data-animated='true'] .brand-ribbon-list { flex-wrap: nowrap; flex-shrink: 0; padding-inline-end: 32px; }
+  [data-animated='true'] .brand-ribbon-repeat { display: flex; }
+  .brand-ribbon-window:hover .brand-ribbon-track { animation-play-state: paused; }
+  @keyframes brand-ribbon-scroll { to { transform: translateX(-50%); } }
+  @media (max-width: 767px) {
+    .brand-ribbon { padding-block: 24px 20px; }
+    .brand-ribbon-heading { margin-bottom: 18px; }
+    .brand-ribbon-heading h2 { max-width: 245px; line-height: 1.3; }
+    .brand-ribbon-note { font-size: 10px; max-width: 310px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-ribbon-window { mask-image: none !important; }
+    .brand-ribbon-track { width: auto !important; animation: none !important; transform: none !important; }
+    .brand-ribbon-list { flex-wrap: wrap !important; padding-inline-end: 0 !important; }
+    .brand-ribbon-repeat { display: none !important; }
+  }
+</style>
