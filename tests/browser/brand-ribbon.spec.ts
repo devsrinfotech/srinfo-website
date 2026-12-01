@@ -8,8 +8,13 @@ test('brand ribbon scrolls below the hero without a button and respects motion p
   const ribbon = page.getByRole('region', { name: 'Brands we consider for bulk buying.' });
   await expect(ribbon).toBeVisible();
   expect(await ribbon.evaluate(element => element.previousElementSibling?.classList.contains('hero'))).toBe(true);
-  await expect(ribbon.getByRole('list', { name: 'Example apparel and footwear brands' }).getByRole('listitem')).toHaveCount(12);
-  await expect(ribbon.getByText('Campus', { exact: true }).first()).toBeVisible();
+  const brands = ribbon.getByRole('list', { name: 'Example apparel, footwear and kitchen brands' }).getByRole('listitem');
+  await expect(brands).toHaveCount(22);
+  expect((await brands.allTextContents()).slice(0, 9)).toEqual([
+    'U.S. Polo Assn.', 'Sparx', 'Prestige',
+    'Flying Machine', 'Campus', 'Pigeon',
+    'Allen Solly', 'Nike', 'Philips',
+  ]);
   await expect(ribbon.getByRole('button')).toHaveCount(0);
   await expect(ribbon).toHaveAttribute('data-animated', 'true');
   const track = ribbon.locator('.brand-ribbon-track');
@@ -38,12 +43,19 @@ test('brand names remain readable without JavaScript and with reduced motion on 
   await page.goto(`${baseURL}/`);
   const ribbon = page.getByRole('region', { name: 'Brands we consider for bulk buying.' });
   await expect(ribbon).toBeVisible();
-  await expect(ribbon.getByRole('listitem')).toHaveCount(12);
+  await expect(ribbon.getByRole('listitem')).toHaveCount(22);
   await expect(ribbon.getByRole('button')).toHaveCount(0);
   await expect(ribbon.locator('.brand-ribbon-track')).toHaveCSS('animation-name', 'none');
-  for (const name of ['Louis Philippe', 'Campus', 'Flying Machine', 'Mochi', 'Pantaloons', 'Flite']) {
+  for (const name of ['Levi’s', 'Lee Cooper', 'New Balance', 'Crompton', 'Bergner']) {
     await expect(ribbon.getByText(name, { exact: true }).first()).toBeVisible();
   }
+  await page.evaluate(() => document.fonts.ready);
+  const categoryLabel = ribbon.getByText('Apparel · Footwear · Home & Kitchen · Electronics', { exact: true });
+  expect(await categoryLabel.evaluate(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return range.getClientRects().length;
+  })).toBe(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
   await context.close();
 });
