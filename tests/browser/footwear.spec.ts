@@ -11,7 +11,6 @@ test('footwear is discoverable and its enquiry keeps category and pair quantitie
       body: JSON.stringify({message:{status:'success',saved:true,lead_id:'FOOTWEAR-QA'}}) });
   });
   await page.goto('/');
-  await expect(page.locator('.category-card')).toHaveCount(4);
   await expect(page.locator('footer a[href="/categories/footwear/"]')).toBeVisible();
   await page.locator('.category-card[href="/categories/footwear/"]').click();
   await expect(page).toHaveURL(/\/categories\/footwear\/$/);

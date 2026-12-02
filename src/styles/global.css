@@ -98,13 +98,16 @@
   .intro-layout h2 { max-width: 550px; }
   .intro-layout p { margin: 0 0 20px; }
   .category-section { padding-top: 0; }
-  .category-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 25px; }
+  .category-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px; }
   .category-card { display: flex; flex-direction: column; border-radius: 14px; border: 1px solid var(--line); background: #fff; overflow: hidden; transition: transform .25s, border-color .25s; }
-  .category-card:hover { transform: translateY(-5px); border-color: #8bb9ed; }
+  a.category-card:hover { transform: translateY(-5px); border-color: #8bb9ed; }
   .category-image { overflow: hidden; position: relative; flex-shrink: 0; background: var(--pale); }
   .category-image img { width: 100%; aspect-ratio: 1.55; object-fit: cover; transition: transform .5s; }
-  .category-card:hover img { transform: scale(1.04); }
-  .category-index { position: absolute; top: 17px; left: 18px; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #fff9; border-radius: 50%; background: #ffffffb0; font-size: 9px; }
+  a.category-card:hover img { transform: scale(1.04); }
+  .category-badge { display: inline-flex; width: fit-content; align-items: center; padding: 5px 11px; border-radius: 999px; color: var(--white); background: var(--ink); font-size: .68rem; font-weight: 750; line-height: 1.6; }
+  .category-image .category-badge { position: absolute; inset-block-start: 15px; inset-inline-start: 15px; }
+  .category-badge-upcoming { color: var(--ink); background: var(--white); }
+  .category-hero-status { margin-bottom: 14px; }
   .category-copy { padding: 25px; display: flex; flex-direction: column; flex: 1; }
   .category-copy h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 1.25rem; margin-bottom: 12px; }
   .category-copy h3 svg { color: var(--blue); flex-shrink: 0; }

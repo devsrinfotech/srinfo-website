@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  category: {
+    name: string;
+    image: string;
+    imageAlt: string;
+    cardDescription: string;
+    badge?: string;
+    tag?: string;
+  };
+  href?: string;
+}
+
+const { category, href } = Astro.props;
+const Card = href ? 'a' : 'div';
+---
+
+<Card class="category-card" href={href}>
+  <div class="category-image">
+    <img
+      src={`/images/${category.image}.webp`}
+      srcset={`/images/${category.image}-small.webp 640w, /images/${category.image}.webp 1200w`}
+      sizes="(max-width: 767px) 92vw, (max-width: 1150px) 45vw, 32vw"
+      alt={category.imageAlt}
+      width="1200"
+      height="800"
+      loading="lazy"
+      decoding="async"
+    />
+    {category.badge && <span class:list={['category-badge', { 'category-badge-upcoming': !href }]}>{category.badge}</span>}
+  </div>
+  <div class="category-copy">
+    <h3>{category.name}{href && <Icon name="diagonal" size={22} />}</h3>
+    <p>{category.cardDescription}</p>
+    {category.tag && <span class="category-tag">{category.tag}</span>}
+  </div>
+</Card>

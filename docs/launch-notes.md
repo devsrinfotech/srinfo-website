@@ -13,6 +13,8 @@
 
 The footwear category update has a backend-first dependency: the installed controller must allow `Footwear liquidation` before the matching frontend is released. The website, prepared controller and local checks include it; see [footwear launch notes](./footwear-launch.md) for the targeted server edit. The CRM Data field and Discord payload already support the value without schema changes.
 The owner confirmed installing this category and restarting Frappe on 22 October 2026. No live footwear test enquiry has been submitted.
+
+The Watches enquiry option requires `"Watches liquidation",` in the installed controller’s `CATEGORIES` set and a Frappe web process restart before website deployment. See the [Frappe release instructions](../integrations/frappe/README.md#watches-addition). Large Appliances is a preview.
 Endpoint:
 
 ```text

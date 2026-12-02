@@ -14,7 +14,7 @@ const blog = defineCollection({
     imageAlt: z.string().min(5),
     readingTime: z.number().int().min(1),
     author: z.string().default('SR Infotech'),
-    relatedCategories: z.array(z.enum(['apparel', 'footwear', 'home-kitchen', 'electronics'])).default([]),
+    relatedCategories: z.array(z.enum(['apparel', 'footwear', 'home-kitchen', 'electronics', 'watches'])).default([]),
     draft: z.boolean().default(true),
   }).refine(data => !data.updatedDate || data.updatedDate >= data.pubDate, {
     message: 'updatedDate must not precede pubDate.',

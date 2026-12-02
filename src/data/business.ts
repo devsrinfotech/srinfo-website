@@ -68,7 +68,34 @@ export const categories = [
       { question: 'What is the difference between open-box and untested stock?', answer: 'Open-box describes the packaging history. Untested means functionality has not been established by testing. An item can be both, so record packaging, test status, faults and missing accessories separately.' },
     ],
   },
+  {
+    slug: 'watches' as const, name: 'Watches', short: 'Watch', image: 'watches',
+    badge: 'Newly launched',
+    searchTitle: 'Surplus Watch Buyers in India',
+    crmCategory: 'Watches liquidation',
+    cardDescription: 'Bulk wristwatch overstock, discontinued models and ecommerce return lots.',
+    tag: 'OVERSTOCK · CLEARANCE · RETURNS',
+    imageAlt: 'Illustrative warehouse bench with boxed wristwatches and bulk cartons on racks',
+    title: 'Sell your brand’s surplus watches in bulk.',
+    description: 'SR Infotech buys bulk surplus wristwatches, discontinued models and watch returns directly from brands and retailers, with its own pickup logistics across India.',
+    intro: 'SR Infotech buys surplus wristwatches directly from brands, retailers and ecommerce businesses across India. Share your available stock by model, quantity and condition. Our own logistics handles pickup of the agreed lot.',
+    types: ['Surplus and end-of-season wristwatch inventory', 'Discontinued models and clearance stock', 'Ecommerce returns and open-box lots', 'Watches with damaged labels or outer packaging'],
+    details: ['Stock-owning company and your role in the release', 'Brand, model or reference number and quantity by variant', 'Known working condition, battery status and visible damage', 'Boxes, spare links and other included items', 'Stock location and representative photos'],
+    note: 'Separate product condition from packaging condition. If working or battery status is unknown, mark it as unknown in the stock list.',
+    faqs: [
+      { question: 'What watch stock can I sell to SR Infotech?', answer: 'We consider bulk wristwatch overstock, discontinued models, open-box stock and ecommerce returns. Tell us the model mix, quantities, known condition and stock location.' },
+      { question: 'Can I submit a lot with mixed watch models or missing boxes?', answer: 'Yes. Break down the quantities by model or reference and list missing boxes, spare links or accessories separately from any known faults. We review each lot on its own merits.' },
+    ],
+  },
 ];
+
+export const upcomingCategory = {
+  name: 'Large Appliances',
+  badge: 'Coming soon',
+  image: 'large-appliances',
+  imageAlt: 'Illustrative warehouse with a refrigerator, washing machine, oven and split AC unit beside bulk cartons',
+  cardDescription: 'Air conditioners (ACs), refrigerators, washing machines and ovens.',
+};
 
 export type CategorySlug = (typeof categories)[number]['slug'];
 
@@ -121,7 +148,7 @@ export const solutions = [
 ];
 
 export const faqs = [
-  { question: 'What does SR Infotech buy?', answer: 'We buy bulk surplus stock, overstock, ecommerce returns, end-of-season inventory and damaged-label or packaging-damaged goods in apparel, footwear, home and kitchen, and electronics.' },
+  { question: 'What does SR Infotech buy?', answer: 'We buy bulk surplus stock, overstock, ecommerce returns, end-of-season inventory and damaged-label or packaging-damaged goods across apparel, footwear, home and kitchen, electronics and watches.' },
   { question: 'Who should contact SR Infotech about surplus stock?', answer: 'Our focus is direct buying from brands, retailers and ecommerce businesses that own the inventory. Inventory, warehouse, returns, supply-chain or commercial teams can introduce the lot and involve the person authorised to approve its sale.' },
   { question: 'Do you arrange pickup across India?', answer: 'Yes. SR Infotech has its own logistics for collecting goods across India. Pickup timing and arrangements are discussed for your specific lot.' },
   { question: 'Do you buy untested electronics?', answer: 'Yes, we consider untested electronics lots. Share the models, quantities, known condition and location. Acceptance and pricing depend on the specific lot and its commercial fit.' },

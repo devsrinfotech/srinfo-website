@@ -78,6 +78,12 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(data['contact_consent'],0)
         self.assertIsNone(data['consent_recorded_at'])
 
+    def test_watches_enquiries_use_the_existing_service_field(self):
+        response = self.module.save_form(**dict(self.values, service='Watches liquidation',
+            stock_condition='Surplus / overstock'))
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(self.frappe.get_doc.call_args.args[0]['service'], 'Watches liquidation')
+
     def test_bad_input_is_rejected_without_database_writes(self):
         for overrides in [{'contact_consent':'0'},{'contact_consent':'false'},{'stock_location':''},{'email_id':'not-an-email'},{'mobile_number':'abc'},{'stock_condition':'Invented'},{'service':'Invented'},{'message':'x'*5001},{'name':['array']},{'fax_number':'spam'},{'company_website':'javascript:alert(1)'},{'form_version':'unknown'}]:
             with self.subTest(overrides=overrides):
