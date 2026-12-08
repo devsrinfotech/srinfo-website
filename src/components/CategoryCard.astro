@@ -11,29 +11,34 @@ interface Props {
     tag?: string;
   };
   href?: string;
+  highlight?: boolean;
 }
 
-const { category, href } = Astro.props;
+const { category, href, highlight } = Astro.props;
 const Card = href ? 'a' : 'div';
+const imageSizes = highlight
+  ? '(max-width: 620px) 92vw, (max-width: 900px) 45vw, 24vw'
+  : '(max-width: 767px) 92vw, (max-width: 1150px) 45vw, 24vw';
 ---
 
-<Card class="category-card" href={href}>
+<Card class:list={['category-card', { 'category-highlight-card': highlight }]} href={href}>
   <div class="category-image">
     <img
       src={`/images/${category.image}.webp`}
       srcset={`/images/${category.image}-small.webp 640w, /images/${category.image}.webp 1200w`}
-      sizes="(max-width: 767px) 92vw, (max-width: 1150px) 45vw, 32vw"
+      sizes={imageSizes}
       alt={category.imageAlt}
       width="1200"
       height="800"
       loading="lazy"
       decoding="async"
     />
-    {category.badge && <span class:list={['category-badge', { 'category-badge-upcoming': !href }]}>{category.badge}</span>}
   </div>
   <div class="category-copy">
-    <h3>{category.name}{href && <Icon name="diagonal" size={22} />}</h3>
+    {category.badge && <span class:list={['category-badge', { 'category-badge-upcoming': !href }]}>{category.badge}</span>}
+    <h3>{category.name}{href && !highlight && <Icon name="diagonal" size={22} />}</h3>
     <p>{category.cardDescription}</p>
-    {category.tag && <span class="category-tag">{category.tag}</span>}
+    {highlight && href && <span class="text-link">View buying details <Icon name="diagonal" size={17} /></span>}
+    {!highlight && category.tag && <span class="category-tag">{category.tag}</span>}
   </div>
 </Card>

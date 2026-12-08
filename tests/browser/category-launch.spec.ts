@@ -2,12 +2,15 @@ import { mkdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { mockTurnstile } from './turnstile-mock';
 
-test('Watches opens its buying page and enquiry while Large Appliances shows a coming soon preview', async ({ page }) => {
+test('Home highlights Watches and the Large Appliances preview above the category grid', async ({ page }) => {
   await mockTurnstile(page);
   await page.goto('/#what-we-buy');
   const section = page.locator('#what-we-buy');
-  const watches = section.locator('a[href="/categories/watches/"]');
-  const appliancePreview = section.locator('.category-card').filter({ has: page.getByRole('heading', { name: 'Large Appliances' }) });
+  const highlights = section.getByRole('region', { name: 'New & next' });
+  const categoryGrid = section.locator('.category-highlights + section .category-grid');
+  const watches = highlights.getByRole('link', { name: /Watches.*View buying details/ });
+  const appliancePreview = highlights.locator('.category-card').filter({ has: page.getByRole('heading', { name: 'Large Appliances' }) });
+  await expect(categoryGrid.getByRole('heading', { level: 3 })).toHaveText(['Apparel & fashion', 'Footwear', 'Electronics', 'Home & kitchen']);
   await expect(watches.getByText('Newly launched', { exact: true })).toBeVisible();
   await expect(appliancePreview.getByText('Coming soon', { exact: true })).toBeVisible();
   await expect(appliancePreview).toContainText('Air conditioners (ACs), refrigerators, washing machines and ovens.');
@@ -17,14 +20,14 @@ test('Watches opens its buying page and enquiry while Large Appliances shows a c
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 980 });
     await page.evaluate(() => document.fonts.ready);
-    for (const [name, card] of [['watches', watches], ['large-appliances', appliancePreview]] as const) {
+    for (const card of [watches, appliancePreview]) {
       await card.scrollIntoViewIfNeeded();
       await expect.poll(() => card.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-      await card.screenshot({ path: `artifacts/category-launch/${name}-${width}.png` });
     }
+    await highlights.screenshot({ path: `artifacts/category-launch/highlights-${width}.png` });
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     if (width === 1440) {
-      await section.locator('.category-grid').screenshot({ path: 'artifacts/category-launch/desktop-grid.png' });
+      await categoryGrid.screenshot({ path: 'artifacts/category-launch/desktop-grid.png' });
     }
   }
 
