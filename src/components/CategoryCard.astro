@@ -17,7 +17,7 @@ interface Props {
 const { category, href, highlight } = Astro.props;
 const Card = href ? 'a' : 'div';
 const imageSizes = highlight
-  ? '(max-width: 620px) 92vw, (max-width: 900px) 45vw, 24vw'
+  ? '(max-width: 767px) 92vw, min(30vw, 414px)'
   : '(max-width: 767px) 92vw, (max-width: 1150px) 45vw, 24vw';
 ---
 

@@ -7,7 +7,7 @@ import Steps from '../components/Steps.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import BrandRibbon from '../components/BrandRibbon.astro';
 import CategoryCard from '../components/CategoryCard.astro';
-import { categories, upcomingCategory, solutions, faqs } from '../data/business';
+import { categories, upcomingCategories, solutions, faqs } from '../data/business';
 import { getCollection } from 'astro:content';
 import { isPublished, newestFirst } from '../lib/content.mjs';
 const posts = (await getCollection('blog', ({data}) => isPublished(data))).sort(newestFirst).slice(0,3);
@@ -42,7 +42,7 @@ const solutionDescriptions = ['Clear space for your next move. We buy excess, sl
         <h2 id="category-highlights-title">New &amp; next</h2>
         <div class="category-highlight-grid">
           {watches && <CategoryCard category={watches} href={`/categories/${watches.slug}/`} highlight />}
-          <CategoryCard category={upcomingCategory} highlight />
+          {upcomingCategories.map(category => <CategoryCard category={category} highlight />)}
         </div>
       </section>
       <section aria-labelledby="category-grid-title">

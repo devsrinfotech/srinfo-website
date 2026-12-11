@@ -89,13 +89,22 @@ export const categories = [
   },
 ];
 
-export const upcomingCategory = {
-  name: 'Large Appliances',
-  badge: 'Coming soon',
-  image: 'large-appliances',
-  imageAlt: 'Illustrative warehouse with a refrigerator, washing machine, oven and split AC unit beside bulk cartons',
-  cardDescription: 'Air conditioners (ACs), refrigerators, washing machines and ovens.',
-};
+export const upcomingCategories = [
+  {
+    name: 'Large Appliances',
+    badge: 'Coming soon',
+    image: 'large-appliances',
+    imageAlt: 'Illustrative warehouse with a refrigerator, washing machine, oven and split AC unit beside bulk cartons',
+    cardDescription: 'Air conditioners (ACs), refrigerators, washing machines and ovens.',
+  },
+  {
+    name: 'IT Assets',
+    badge: 'Coming soon',
+    image: 'it-assets',
+    imageAlt: 'Illustrative warehouse bench with an open laptop, a rack server and a workstation tower beside cartons',
+    cardDescription: 'Laptops, rack servers and workstation towers in bulk.',
+  },
+];
 
 export type CategorySlug = (typeof categories)[number]['slug'];
 
